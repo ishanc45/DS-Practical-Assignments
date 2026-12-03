@@ -1,0 +1,661 @@
+1.	Smart Library Book Management System
+Part 1 – Store and Display Book IDs:
+
+Write a C++ program to store the IDs of 3 library books and display all the book IDs entered by the user.
+
+Code: 
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int id1, id2, id3;
+    string title1, title2, title3;
+
+    cout << "Enter Book 1 ID: ";
+    cin >> id1;
+
+    cout << "Enter Book 1 Title: ";
+    cin >> title1;
+
+    cout << "Enter Book 2 ID: ";
+    cin >> id2;
+
+    cout << "Enter Book 2 Title: ";
+    cin >> title2;
+
+    cout << "Enter Book 3 ID: ";
+    cin >> id3;
+
+    cout << "Enter Book 3 Title: ";
+    cin >> title3;
+
+    cout << "\n===== LIBRARY BOOKS =====";
+
+    cout << "\nBook ID: " << id1;
+    cout << "\nBook Title: " << title1;
+
+    cout << "\n\nBook ID: " << id2;
+    cout << "\nBook Title: " << title2;
+
+    cout << "\n\nBook ID: " << id3;
+    cout << "\nBook Title: " << title3;
+
+    return 0;
+}
+
+  	Part 2 – Search for a Book:
+Write a C++ program to store the IDs of 5 library books in an array and search for a given Book ID. Display “Book Found” if the ID is present; otherwise, display “Book Not Found”.
+
+Code: 
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int book[5];
+    int searchID;
+
+    cout << "Enter 5 Book IDs:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> book[i];
+    }
+
+    cout << "\nEnter Book ID to search: ";
+    cin >> searchID;
+
+    for (int i = 0; i < 5; i++)
+    {
+        if (book[i] == searchID)
+        {
+            cout << "Book Found!";
+            return 0;
+        }
+    }
+
+    cout << "Book Not Found!";
+
+    return 0;
+}
+
+Part 3 – Sort Book IDs
+Write a C++ program to store the IDs of 5 library books in an array and arrange the Book IDs in ascending order using a simple sorting technique.
+#include <iostream>
+using namespace std;
+int main()
+{
+    int book[5];
+    cout << "Enter 5 Book IDs:\n";
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> book[i];
+    }
+    // Sorting
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4 - i; j++)
+        {
+            if (book[j] > book[j + 1])
+            {
+                int temp = book[j];
+
+                book[j] = book[j + 1];
+                book[j + 1] = temp;
+            }
+        }
+    }
+    cout << "\nBooks after sorting:\n";
+    for (int i = 0; i < 5; i++)
+    {
+        cout << book[i] << " ";
+    }
+    return 0;
+}
+Part 4 – Simple Library Menu (Optional)
+Write a menu-driven C++ program for a simple library system that allows the user to add a Book ID, display all Book IDs, search for a Book ID, and exit the program.
+#include <iostream>
+using namespace std;
+int main()
+{
+    int book[10];
+    int n = 0;
+    int choice;
+    int searchID;
+
+    do
+    {
+        cout << "\n\n===== SMART LIBRARY =====";
+        cout << "\n1. Add Book";
+        cout << "\n2. Display Books";
+        cout << "\n3. Search Book";
+        cout << "\n4. Exit"
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        if (choice == 1)
+        {
+            cout << "Enter Book ID: ";
+            cin >> book[n];
+            n++;
+            cout << "Book Added!";
+        }
+        else if (choice == 2)
+        {
+            cout << "\nBooks in Library:\n";
+            for (int i = 0; i < n; i++)
+            {
+                cout << book[i] << endl;
+            }
+        }
+        else if (choice == 3)
+        {
+            cout << "Enter Book ID to search: ";
+            cin >> searchID;
+            bool found = false;
+            for (int i = 0; i < n; i++)
+            {
+                if (book[i] == searchID)
+                {
+                    found = true;
+                }
+            }
+            if (found)
+            {
+                cout << "Book Found!";
+            }
+            else
+            {
+                cout << "Book Not Found!";
+            }
+        }
+
+        else if (choice == 4)
+        {
+            cout << "Thank you!";
+        }
+        else
+        {
+            cout << "Invalid Choice!";
+        }
+    } while (choice != 4);
+    return 0;
+}
+
+2.	Student Performance & Ranking Management System
+Part 1:
+Write a C++ program to store the Roll Numbers of 5 students and display all the Roll Numbers entered by the user.
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int rollNo[5];
+
+    cout << "Enter Roll Numbers of 5 students:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> rollNo[i];
+    }
+
+    cout << "\nStudent Roll Numbers:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cout << rollNo[i] << endl;
+    }
+
+    return 0;
+}
+
+Part 2:
+Write a C++ program to store the Roll Numbers of 5 students in an array and search for a given Roll Number. Display “Student Found” if the Roll Number is present; otherwise, display “Student Not Found”.
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int rollNo[5];
+    int searchRoll;
+
+    cout << "Enter Roll Numbers of 5 students:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> rollNo[i];
+    }
+
+    cout << "\nEnter Roll Number to search: ";
+    cin >> searchRoll;
+
+    bool found = false;
+
+    for (int i = 0; i < 5; i++)
+    {
+        if (rollNo[i] == searchRoll)
+        {
+            found = true;
+        }
+    }
+
+    if (found)
+    {
+        cout << "Student Found!";
+    }
+    else
+    {
+        cout << "Student Not Found!";
+    }
+
+    return 0;
+}
+
+Part 3:
+Write a C++ program to store the marks of 5 students in an array and arrange the marks in descending order to display the students from highest marks to lowest marks.
+
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int marks[5];
+
+    cout << "Enter marks of 5 students:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> marks[i];
+    }
+
+    // Sorting in descending order
+    for (int i = 0; i < 4; i++)
+    {
+        for (int j = 0; j < 4 - i; j++)
+        {
+            if (marks[j] < marks[j + 1])
+            {
+                int temp = marks[j];
+
+                marks[j] = marks[j + 1];
+
+                marks[j + 1] = temp;
+            }
+        }
+    }
+
+    cout << "\nStudent Ranking based on Marks:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cout << marks[i] << endl;
+    }
+
+    return 0;
+}
+
+Part4 (Optional):
+Write a menu-driven C++ program for a simple student management system that allows the user to add a student's Roll Number and Marks, display all student records, search for a student using Roll Number, and exit the program.
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int rollNo[10];
+    int marks[10];
+
+    int n = 0;
+    int choice;
+    int searchRoll;
+
+    do
+    {
+        cout << "\n\n===== STUDENT MANAGEMENT SYSTEM =====";
+        cout << "\n1. Add Student";
+        cout << "\n2. Display Students";
+        cout << "\n3. Search Student";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        // Add Student
+        if (choice == 1)
+        {
+            cout << "\nEnter Roll Number: ";
+            cin >> rollNo[n];
+
+            cout << "Enter Marks: ";
+            cin >> marks[n];
+
+            n++;
+
+            cout << "Student Added!";
+        }
+
+        // Display Students
+        else if (choice == 2)
+        {
+            cout << "\n===== STUDENT RECORDS =====\n";
+
+            for (int i = 0; i < n; i++)
+            {
+                cout << "Roll Number: " << rollNo[i];
+                cout << "  Marks: " << marks[i] << endl;
+            }
+        }
+
+        // Search Student
+        else if (choice == 3)
+        {
+            cout << "\nEnter Roll Number to search: ";
+            cin >> searchRoll;
+
+            bool found = false;
+
+            for (int i = 0; i < n; i++)
+            {
+                if (rollNo[i] == searchRoll)
+                {
+                    cout << "\nStudent Found!";
+                    cout << "\nRoll Number: " << rollNo[i];
+                    cout << "\nMarks: " << marks[i];
+
+                    found = true;
+                }
+            }
+
+            if (!found)
+            {
+                cout << "\nStudent Not Found!";
+            }
+        }
+
+        // Exit
+        else if (choice == 4)
+        {
+            cout << "\nThank you!";
+        }
+
+        else
+        {
+            cout << "\nInvalid Choice!";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
+
+
+Unit II
+3.	Smart Restaurant Order Management System
+Part 1:
+Write a C++ program to store 5 customer order numbers in a Queue and process the orders in the same order in which they were received.
+
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int queue[5];
+    int front = 0;
+    int rear = 0;
+
+    // Add orders
+    cout << "Enter 5 customer order numbers:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> queue[rear];
+        rear++;
+    }
+
+    // Process orders
+    cout << "\nProcessing Orders:\n";
+
+    while (front < rear)
+    {
+        cout << "Processing Order: " << queue[front] << endl;
+        front++;
+    }
+
+    return 0;
+}
+
+Part2:
+Write a C++ program to store 5 cancelled order numbers in a Stack and display the cancelled orders starting from the most recently cancelled order.
+Code:
+
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int stack[5];
+    int top = -1;
+
+    cout << "Enter 5 cancelled order numbers:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> stack[++top];
+    }
+
+    cout << "\nRecently Cancelled Orders:\n";
+
+    while (top >= 0)
+    {
+        cout << stack[top] << endl;
+        top--;
+    }
+
+    return 0;
+}
+
+Part 3:
+Write a C++ program using recursion to display a restaurant menu repeatedly and allow the user to select an option until the user chooses Exit.
+
+Code:
+
+#include <iostream>
+using namespace std;
+
+void menu()
+{
+    int choice;
+
+    cout << "\n\n===== RESTAURANT MENU =====";
+    cout << "\n1. Pizza";
+    cout << "\n2. Burger";
+    cout << "\n3. Pasta";
+    cout << "\n4. Exit";
+
+    cout << "\nEnter your choice: ";
+    cin >> choice;
+
+    if (choice == 1)
+    {
+        cout << "You selected Pizza.";
+        menu();
+    }
+    else if (choice == 2)
+    {
+        cout << "You selected Burger.";
+        menu();
+    }
+    else if (choice == 3)
+    {
+        cout << "You selected Pasta.";
+        menu();
+    }
+    else if (choice == 4)
+    {
+        cout << "\nThank you!";
+    }
+    else
+    {
+        cout << "\nInvalid choice!";
+        menu();
+    }
+}
+
+int main()
+{
+    menu();
+
+    return 0;
+}
+
+
+4.	Bank Token Management System
+Part1:
+Write a C++ program to store 5 customer token numbers in a Queue and serve the customers in the same order in which they received their tokens.
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int queue[5];
+    int front = 0;
+    int rear = 0;
+
+    cout << "Enter 5 customer token numbers:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        cin >> queue[rear];
+        rear++;
+    }
+
+    cout << "\n===== CUSTOMER SERVICE =====\n";
+
+    while (front < rear)
+    {
+        cout << "Serving Token: " << queue[front] << endl;
+        front++;
+    }
+
+    return 0;
+}
+
+Part2:
+Write a C++ program to store 5 recently served customer token numbers in a Stack and display the service history starting from the most recently served customer.
+
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int stack[5];
+    int top = -1;
+
+    cout << "Enter 5 served customer token numbers:\n";
+
+    for (int i = 0; i < 5; i++)
+    {
+        top++;
+        cin >> stack[top];
+    }
+
+    cout << "\n===== SERVICE HISTORY =====\n";
+
+    while (top >= 0)
+    {
+        cout << "Token: " << stack[top] << endl;
+        top--;
+    }
+
+    return 0;
+}
+Part 3:
+Write a menu-driven C++ program for a simple bank token system that allows the user to issue a token, display all tokens, serve a customer, and exit the program.
+Code:
+#include <iostream>
+using namespace std;
+
+int main()
+{
+    int queue[10];
+
+    int front = 0;
+    int rear = 0;
+
+    int choice;
+
+    do
+    {
+        cout << "\n\n===== BANK TOKEN SYSTEM =====";
+        cout << "\n1. Issue Token";
+        cout << "\n2. Display Tokens";
+        cout << "\n3. Serve Customer";
+        cout << "\n4. Exit";
+
+        cout << "\nEnter your choice: ";
+        cin >> choice;
+
+        // Issue Token
+        if (choice == 1)
+        {
+            cout << "\nEnter Token Number: ";
+            cin >> queue[rear];
+
+            rear++;
+
+            cout << "Token Issued!";
+        }
+
+        // Display Tokens
+        else if (choice == 2)
+        {
+            cout << "\n===== WAITING CUSTOMERS =====\n";
+
+            for (int i = front; i < rear; i++)
+            {
+                cout << "Token: " << queue[i] << endl;
+            }
+        }
+
+        // Serve Customer
+        else if (choice == 3)
+        {
+            if (front < rear)
+            {
+                cout << "\nServing Token: " << queue[front];
+
+                front++;
+            }
+            else
+            {
+                cout << "\nNo customers waiting!";
+            }
+        }
+
+        // Exit
+        else if (choice == 4)
+        {
+            cout << "\nThank you!";
+        }
+
+        else
+        {
+            cout << "\nInvalid Choice!";
+        }
+
+    } while (choice != 4);
+
+    return 0;
+}
+------------------------------------------------------------------------------------------------------------
+
+
+
+
