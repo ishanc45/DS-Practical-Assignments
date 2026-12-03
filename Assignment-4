@@ -1,0 +1,169 @@
+Program 1: Folder Management Using Binary Tree
+Problem Statement:
+A computer system needs to organize folders in a hierarchical structure. Develop a C++ program using a Binary Tree to create a main folder and its subfolders. Display the folder structure using Preorder Traversal and search for a particular folder.
+We can use a simple tree with a fixed maximum of two subfolders per folder. This avoids using vector and makes the structure easier to understand.
+#include <iostream>
+using namespace std;
+
+struct Folder
+{
+    string name; //folder name
+    Folder *left, *right; // Stores the address of the left and right subfolder.
+};
+
+Folder* createFolder(string name) // creates a function that receives a folder name.
+{
+    Folder* newFolder = new Folder; // creates a new folder node in memory.
+    newFolder->name = name; // stores the folder name.
+    newFolder->left = NULL; // means there is no left subfolder initially.
+    newFolder->right = NULL; // means there is no right subfolder initially.
+    return newFolder;
+}
+
+void preorder(Folder* root)
+{
+    if (root == NULL)
+        return;
+
+    cout << root->name << " ";
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void searchFolder(Folder* root, string key)
+{
+    if (root == NULL)
+        return;
+
+    if (root->name == key)
+        cout << "Folder found!";
+    else
+    {
+        searchFolder(root->left, key);
+        searchFolder(root->right, key);
+    }
+}
+
+int main()
+{
+    Folder* root = createFolder("Main");
+
+    root->left = createFolder("Documents");
+    root->right = createFolder("Pictures");
+
+    root->left->left = createFolder("Assignments");
+    root->left->right = createFolder("Notes");
+
+    cout << "Folder Structure: ";
+    preorder(root);
+
+    cout << "\n\nSearching for Notes: ";
+    searchFolder(root, "Notes");
+
+    return 0;
+}
+
+Display folders using Preorder Traversal
+Preorder Traversal follows this order:
+Root → Left → Right
+Step-by-step:
+1.	Check whether the current folder is NULL.
+2.	If NULL, return from the function.
+3.	Display the current folder name.
+4.	Visit the left subfolder.
+5.	Visit the right subfolder.
+Remember: In Preorder, we always visit the root folder first.
+Search for a folder
+Step-by-step:
+1.	Check whether the current folder is NULL.
+2.	If NULL, return.
+3.	Compare the current folder name with the folder we want to find.
+4.	If both names match, display Folder found!.
+5.	Otherwise, search in the left subfolder.
+6.	Then search in the right subfolder.
+Example: If we search for "Notes", the program checks the folder names until it finds Notes.
+Main Function:
+Here, we create the folder structure.
+Step-by-step:
+1.	Create the main folder named Main.
+2.	Create Documents as its left subfolder.
+3.	Create Pictures as its right subfolder.
+4.	Create Assignments as the left subfolder of Documents.
+5.	Create Notes as the right subfolder of Documents.
+Output:
+ 
+
+Program 2: File Management Using Binary Search Tree (BST)
+Problem Statement:
+A computer system needs to organize files alphabetically. Develop a C++ program using a Binary Search Tree (BST) to insert file names, search for a particular file, and display all file names in alphabetical order using Inorder Traversal.
+We can simplify the BST program by focusing on three basic operations: insert, search, and display files alphabetically.
+#include <iostream>
+using namespace std;
+
+struct File
+{
+    string name;
+    File *left, *right;
+};
+
+File* insert(File* root, string name)
+{
+    if (root == NULL)
+    {
+        File* temp = new File;
+        temp->name = name;
+        temp->left = temp->right = NULL;
+        return temp;
+    }
+
+    if (name < root->name)
+        root->left = insert(root->left, name);
+    else if (name > root->name)
+        root->right = insert(root->right, name);
+
+    return root;
+}
+
+void display(File* root)
+{
+    if (root == NULL)
+        return;
+
+    display(root->left);
+    cout << root->name << " ";
+    display(root->right);
+}
+
+void search(File* root, string key)
+{
+    if (root == NULL)
+    {
+        cout << "File not found!";
+        return;
+    }
+
+    if (root->name == key)
+        cout << "File found!";
+    else if (key < root->name)
+        search(root->left, key);
+    else
+        search(root->right, key);
+}
+
+int main()
+{
+    File* root = NULL;
+
+    root = insert(root, "Report");
+    root = insert(root, "Assignment");
+    root = insert(root, "Project");
+    root = insert(root, "Notes");
+
+    cout << "Files in Alphabetical Order: ";
+    display(root);
+
+    cout << "\n\nSearching for Project: ";
+    search(root, "Project");
+
+    return 0;
+}
